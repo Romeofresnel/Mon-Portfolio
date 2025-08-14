@@ -1,0 +1,183 @@
+.nav-container {
+    position: fixed;
+    width: 100%;
+    height: 50px;
+    // border-bottom: 2px solid black;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 15% 70% 15%;
+    font-family: "font-1";
+    background-color: transparent;
+    color: var(--text-nav);
+    z-index: 500;
+
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(0px);
+
+    // État par défaut (transparent)
+    background: transparent;
+    box-shadow: none;
+
+    // État avec background bleu (après la section accueil)
+    &.scrolled {
+        background: rgba(99, 102, 241, 0.95); // Bleu avec transparence
+        backdrop-filter: blur(10px); // Effet de flou pour un look moderne
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
+    }
+
+    .logo-section {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 20px;
+
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.356);
+            }
+        }
+    }
+
+    .navigation-section {
+        width: 100%;
+
+        ul {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            justify-content: center;
+
+            li {
+                list-style: none;
+                line-height: 1.9;
+                font-size: 1rem;
+                margin-right: 25px;
+                width: auto;
+                cursor: pointer;
+                padding: 0 5px;
+                transition: border all ease-in-out 200ms;
+
+                &.active {
+                    a {
+                        color: var(--bg-primaire);
+                        font-weight: 600;
+                        position: relative;
+                    }
+
+                    // Indicateur visuel pour la section active
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        bottom: -2px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        width: 80%;
+                        height: 2px;
+                        // background: var(--bg-primaire);
+                        border-radius: 1px;
+                        animation: slideIn 0.3s ease;
+                    }
+                }
+            }
+        }
+    }
+
+    .option-section {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+
+        .bar {
+            display: none;
+        }
+
+        select {
+            font-family: 'font-2';
+            margin-right: 25px;
+            height: auto;
+            color: var(--bg-primaire);
+            padding: 5px 10px;
+            outline: none;
+            border-radius: 25px;
+            background-color: var(--bg-select);
+        }
+
+        .toggle-mode-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 5px;
+            border-radius: 50%;
+        }
+    }
+}
+
+// @keyframes slideIn {
+//     from {
+//         width: 0;
+//     }
+
+//     to {
+//         width: 80%;
+//     }
+// }
+
+@media screen and (min-width: 300px) and (max-width: 767px) {
+    .nav-container {
+        grid-template-columns: 80% 20%;
+        // backdrop-filter: blur(20px);
+
+        .logo-section {
+            padding-left: 0;
+
+            .logo {
+                margin-right: 10px;
+            }
+        }
+
+        .navigation-section {
+            display: none;
+        }
+
+        .option-section {
+            select {
+                display: none;
+            }
+
+            .toggle-mode-section {
+                display: none;
+            }
+
+            .bar {
+                // display: initial;
+                padding: 2px 5px;
+                background: transparent;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 50%;
+                transition: background 300ms ease-in;
+
+                &:hover {
+                    cursor: pointer;
+                    background: #6366f1;
+                    color: #fff;
+                }
+
+                &:active {
+                    background: #4f46e5;
+                }
+            }
+        }
+    }
+}

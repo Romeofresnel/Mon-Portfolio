@@ -1,0 +1,65 @@
+:root {
+    --bg-ligth: linear-gradient(135deg, #ffffff 0%, #f0f4ff 20%, #e1ecff 40%, #c7d9ff 60%,
+            #a8c5ff 80%, #8fb3ff 100%);
+    --bg-ligth-3: linear-gradient(135deg, #ffffff 0%, #f0f4ff 20%, #e1ecff 40%, #c7d9ff 60%,
+            #a8c5ff 80%, #8fb3ff 100%);
+
+    --bg-ligth1: linear-gradient(-180deg, #ffffff 0%, #f0f4ff 20%, #e1ecff 40%, #c7d9ff 60%,
+            #a8c5ff 80%, #8fb3ff 100%);
+    --bg-ligth2: linear-gradient(0deg, #ffffff 0%, #f0f4ff 20%, #e1ecff 40%, #c7d9ff 60%,
+            #a8c5ff 80%, #8fb3ff 100%);
+
+
+    --bg-dark: linear-gradient(120deg, #0d1421 0%, #1e1e3f 30%, #3c096c 60%, #5a189a 80%, #7209b7 100%);
+    --bg-border-link: #8fb3ff;
+    --text-primaire: #1a202c;
+    --text-nav: #1a202c;
+    --bg-primaire: #1a202c;
+    --bg-select: transparent;
+    --text-secondaire: #4a5568;
+    --current-bg: var(--bg-ligth);
+    --current-bg-cadre: var(--bg-dark);
+    --color-link: #ffff;
+    --color-link: #ffff;
+}
+
+[data-theme="dark"] {
+    --color-link: #6366f1;
+    --bg-select: #6366f1;
+    --current-bg: var(--bg-dark);
+    --current-bg-cadre: var(--bg-ligth);
+    --text-primaire: #6366f1;
+    --text-nav: #fff;
+    --text-secondaire: #fff;
+    --bg-ligth1: linear-gradient(-180deg, #1a1a2e 0%, #16213e 20%, #0f3460 40%, #16537e 60%, #1e88e5 80%, #42a5f5 100%);
+    --bg-ligth-3: linear-gradient(135deg, #1a1a2e 0%, #16213e 20%, #0f3460 40%, #16537e 60%, #1e88e5 80%, #42a5f5 100%);
+    --bg-primaire: #fff;
+}
+
+@font-face {
+    font-family: "font-1";
+    src: url(/assets/Poppine/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: "font-2";
+    src: url(/assets/Karla/static/Karla-Regular.ttf);
+}
+
+@font-face {
+    font-family: "font-3";
+    src: url(/assets/Sequel-Regular.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.portfolio-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    // gap: 2rem;
+}

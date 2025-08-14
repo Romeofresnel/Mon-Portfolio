@@ -1,0 +1,237 @@
+.home-container {
+    width: 100%;
+    height: 100vh;
+    // height: 100dvh;
+    background: var(--current-bg);
+    display: grid;
+    grid-template-columns: 55% 45%;
+    padding: 0 20px;
+    overflow: hidden;
+    color: var(--text-primaire);
+
+    .text-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        font-family: 'font-1';
+        padding-top: 20px;
+
+        .title,
+        .link-container,
+        .boutons-actions {
+            width: 100%;
+            display: flex;
+            justify-content: left;
+        }
+
+        .title {
+            flex-direction: column;
+            margin-bottom: 20px;
+
+            h1 {
+                margin-bottom: 20px;
+                font-size: clamp(2rem, 3vw, 3.5rem);
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+            p {
+                font-size: clamp(0.875rem, 2vw, 1.125rem);
+                font-weight: 400;
+                line-height: 1.5;
+                color: var(--text-secondaire);
+            }
+        }
+
+        .link-container {
+            width: 100%;
+            margin-bottom: 20px;
+
+            a {
+                padding: 10px;
+                font-size: clamp(1.5rem, 2vw, 1.125rem);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                margin-right: 10px;
+                border: 2px solid var(--bg-ligth);
+                list-style: none;
+                text-decoration: none;
+                color: var(--text-primaire);
+                transition: background all ease 300ms;
+
+                i {
+                    padding: 2px 2px;
+                }
+
+                &:hover {
+                    background: var(--bg-primaire);
+                    color: var(--color-link);
+                    transform: translateY(-5px);
+                }
+            }
+
+        }
+
+        .boutons-actions {
+            width: 100%;
+
+            button {
+                margin-top: 10px;
+                padding: 12px 15px;
+                font-family: 'font-1';
+                font-size: clamp(0.965rem, 1vw, 1.125rem);
+                font-weight: 700;
+                line-height: 1.2;
+                letter-spacing: 1.02px;
+                margin-right: 20px;
+                border-radius: 25px;
+                color: #ffff;
+                border: none;
+                background: #6366f1;
+                box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.384);
+                transition: background ease-in 300ms;
+
+                &:hover {
+                    cursor: pointer;
+                    background: #4f46e5;
+                    transform: translateY(-2px);
+                }
+            }
+        }
+
+        .picture-deco {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            mix-blend-mode: multiply;
+            opacity: 0.5;
+            filter: brightness(1.1) contrast(0.8);
+            display: flex;
+            justify-content: left;
+            align-items: center;
+
+            img {
+                margin-left: -30px;
+            }
+
+
+        }
+
+    }
+
+    .illustrate-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+
+        .cadre-deco {
+            width: 60%;
+            height: 80%;
+            background: var(--current-bg-cadre);
+            border-radius: 50px;
+            box-shadow: 2px 3px 15px rgba(0, 0, 0, 0.384);
+            position: relative;
+            margin-left: 30px;
+            z-index: 3;
+
+            img {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                transform: scale(1.25);
+                margin-left: 20px;
+            }
+        }
+
+        .cadre-deco1 {
+            width: 60%;
+            height: 80%;
+            border: 2px solid var(--bg-dark);
+            border-radius: 50px;
+            box-shadow: 2px 3px 15px rgba(0, 0, 0, 0.384);
+            position: absolute;
+            margin-left: 80px;
+            margin-top: -30px;
+        }
+    }
+}
+
+@media screen and (min-width: 300px) and (max-width: 767px) {
+    .home-container {
+        display: flex;
+        flex-direction: column-reverse;
+        height: auto;
+        padding: 0 20px 1rem 20px;
+
+        .text-container {
+            .title {
+                h1 {
+                    font-size: 2rem;
+                    text-align: center;
+                    margin-top: 20px;
+
+                    span {
+                        display: none;
+                    }
+                }
+
+                p {
+                    text-align: center;
+                    font-size: 1rem;
+                }
+            }
+
+            .link-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .picture-deco {
+                justify-content: center;
+
+                img {
+                    transform: scale(0.2);
+                }
+            }
+
+            .boutons-actions {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                button {
+                    margin-right: 30px;
+                }
+            }
+        }
+
+        .illustrate-container {
+            width: 100%;
+            height: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .cadre-deco {
+                height: 400px;
+                width: 400px;
+                margin-top: 60px;
+                margin-right: 20px;
+            }
+
+            .cadre-deco1 {
+                display: none;
+            }
+        }
+    }
+}

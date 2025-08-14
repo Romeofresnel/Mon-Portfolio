@@ -1,0 +1,274 @@
+.skills-container {
+    width: 100%;
+    height: 550px;
+    padding: 1rem 2rem;
+    background: var(--bg-ligth1);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+
+    .top {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        height: auto;
+
+        h1 {
+            font-family: 'font-1';
+            font-size: clamp(3.5rem, 3vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primaire);
+        }
+    }
+
+    .bottom {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        position: relative;
+
+        p {
+            font-size: clamp(0.875rem, 2vw, 1.125rem);
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--text-secondaire);
+            font-family: 'font-1';
+        }
+
+        button {
+            padding: 12px 15px;
+            font-family: 'font-1';
+            font-size: clamp(0.965rem, 1vw, 1.125rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 1.02px;
+            border-radius: 25px;
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            color: #ffff;
+            border: none;
+            background: #6366f1;
+            box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.384);
+            transition: background ease-in 300ms;
+
+            &:hover {
+                cursor: pointer;
+                background: #4f46e5;
+                transform: translateY(-2px);
+            }
+        }
+
+        .scroll-skills {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+
+            .mont {
+                margin-top: -50px;
+            }
+
+            .infinite-scroll-skills {
+                max-width: 100%;
+                overflow: hidden;
+                padding: 2rem 1rem;
+
+                .scroller {
+                    padding-block: 1rem;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+
+                    li {
+                        min-width: 150px;
+                        max-width: 250px;
+                        min-height: 80px;
+                        overflow: hidden;
+                        border: none;
+                        border-radius: 10px;
+                        padding: 1rem;
+                        background: var(--text-primaire);
+                        font-family: 'font-1';
+                        display: flex;
+                        align-items: center;
+                        color: #ffffffcb;
+                        box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.534);
+                        transition: background ease-in 300ms;
+
+                        span {
+                            font-size: 2.5rem;
+                            margin-right: 10px;
+                            display: flex;
+                            align-items: center;
+                        }
+
+                        h3 {
+                            width: 100%;
+                            letter-spacing: 1.5px;
+                            font-weight: 400;
+                            line-height: 1.5;
+                            white-space: nowrap; //empeche le retour a la ligne
+                            overflow: hidden; //cache le contenu qui depasse
+                            text-overflow: ellipsis; //ajoute des points de suspension
+                            -webkit-text-overflow: ellipsis; //support des navigateur
+                        }
+
+                        &:hover {
+                            transform: translateY(-3px);
+                            cursor: pointer;
+                            background: #6366f1;
+                        }
+                    }
+                }
+            }
+
+            .skills {
+                display: none;
+            }
+
+            .infinite-scroll-skills[data-animated="true"] {
+                overflow: hidden;
+                -webkit-mask: linear-gradient(90deg, transparent, rgb(255, 255, 255) 20%, rgb(255, 255, 255) 80%, transparent);
+                mask: linear-gradient(90deg,
+                        transparent,
+                        rgb(255, 255, 255) 20%,
+                        rgb(255, 255, 255) 80%,
+                        transparent);
+            }
+
+            .infinite-scroll-skills[data-animated="true"] {
+                .scroller {
+                    width: max-content;
+                    flex-wrap: nowrap;
+                    animation:
+                        scroll var(--_duration, 100s) var(--_direction, forwards) linear infinite;
+                }
+            }
+
+            .infinite-scroll-skills[data-direction="right"] {
+                --_direction: reverse;
+            }
+
+            .infinite-scroll-skills[data-direction="left"] {
+                --_direction: forwards;
+            }
+        }
+    }
+}
+
+@keyframes scroll {
+    to {
+        transform: translate(calc(-50% - 0.5rem));
+    }
+}
+
+@media screen and (min-width: 300px) and (max-width: 767px) {
+    .skills-container {
+        height: auto;
+        padding: 2rem 0.5rem;
+
+        .top {
+            justify-content: center;
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .bottom {
+            p {
+                text-align: center;
+                font-size: 1rem;
+
+                span {
+                    display: none;
+                }
+            }
+
+            button {
+                position: relative;
+                bottom: 0;
+                padding: 15px 20px;
+                font-size: 1rem;
+                top: -10px;
+            }
+
+            .scroll-skills {
+                .infinite-scroll-skills {
+                    display: none;
+                }
+
+                .skills {
+                    display: initial;
+                    max-width: 100%;
+                    overflow: hidden;
+                    padding: 2rem 1rem;
+
+                    ul {
+                        padding-block: 1rem;
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 1rem;
+
+                        #frame {
+                            width: 100% !important;
+                            max-width: 100%;
+                            display: flex;
+                            flex-direction: row;
+                        }
+
+                        li {
+                            min-width: 47%;
+                            max-width: 47%;
+                            min-height: 85px;
+                            overflow: hidden;
+                            border: none;
+                            border-radius: 10px;
+                            padding: 1rem;
+                            background: var(--text-primaire);
+                            font-family: 'font-1';
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            color: #ffffffcb;
+                            box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.534);
+                            transition: background ease-in 300ms;
+
+                            span {
+                                font-size: 2.5rem;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
+
+                            h3 {
+                                width: 100%;
+                                letter-spacing: 1.5px;
+                                font-weight: 400;
+                                text-align: center;
+                                line-height: 1.5;
+                                white-space: nowrap; //empeche le retour a la ligne
+                                overflow: hidden; //cache le contenu qui depasse
+                                text-overflow: ellipsis; //ajoute des points de suspension
+                                -webkit-text-overflow: ellipsis; //support des navigateur
+                            }
+
+                            &:hover {
+                                transform: translateY(-3px);
+                                cursor: pointer;
+                                background: #6366f1;
+                            }
+                        }
+
+
+                    }
+                }
+            }
+        }
+    }
+}

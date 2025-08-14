@@ -1,0 +1,135 @@
+.menus-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 100;
+    padding: 2rem 0.5rem;
+
+    .container {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.15);
+        padding: 1rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        font-family: 'font-1';
+        margin-top: 30px;
+        color: #fff;
+
+        .links {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            p {
+                font-size: 1.2rem;
+                font-weight: 500;
+                color: #fff;
+                margin-bottom: 0.5rem;
+            }
+
+            ul {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+
+                li {
+                    list-style: none;
+                    font-size: 1rem;
+                    font-weight: 400;
+                    color: #fff;
+                    padding: 15px 20px;
+                    width: 100%;
+                    text-align: center;
+
+                    a {
+                        text-decoration: none;
+                        color: #fff;
+                    }
+
+                    &:hover {
+                        background-color: rgba(255, 255, 255, 0.2);
+                        border-radius: 10px;
+                        cursor: pointer;
+                    }
+
+                    &:active {
+                        background-color: rgba(255, 255, 255, 0.3);
+                    }
+                }
+            }
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            p {
+                font-size: 1.2rem;
+                font-weight: 500;
+                color: #fff;
+                margin-bottom: 0.5rem;
+            }
+
+            .divise {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .langue {
+                    display: flex;
+                    align-items: center;
+                    flex-direction: column;
+                    gap: 0.5rem;
+
+                    span {
+                        font-size: 1rem;
+                        color: #fff;
+                    }
+
+                    select {
+                        padding: 0.5rem;
+                        border-radius: 5px;
+                        border: none;
+                        background-color: rgba(255, 255, 255, 0.2);
+                        color: #1a202c;
+                        cursor: pointer;
+                        font-family: 'font-1';
+
+                        option {
+                            color: #fff;
+                        }
+
+                        &:focus {
+                            outline: none;
+                            background-color: rgba(255, 255, 255, 0.3);
+                        }
+                    }
+                }
+
+                .theme {
+                    display: flex;
+                    align-items: center;
+                    flex-direction: column;
+                    gap: 0.5rem;
+
+                    span {
+                        font-size: 1rem;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+}
